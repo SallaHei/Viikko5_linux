@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viikko 5 - AI Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #messages {
+            min-height: 300px;
+            max-height: 450px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .user {
+            background: #dbeafe;
+            text-align: right;
+        }
+
+        .assistant {
+            background: #e5e7eb;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Viikko 5 - AI Chat</h1>
+
+        <div id="messages">
+            <div class="message assistant">
+                Hei! Olen paikallinen tekoälyavustaja. Miten voin auttaa?
+            </div>
+        </div>
+
+        <form id="chat-form">
+            <input
+                type="text"
+                id="message"
+                placeholder="Kirjoita viestisi..."
+                required
+            >
+            <button type="submit">Lähetä</button>
+        </form>
+    </div>
+
+    <script>
+        <script>
+    document.getElementById("chat-form").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const input = document.getElementById("message");
+        const messages = document.getElementById("messages");
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        const userMessage = document.createElement("div");
+        userMessage.className = "message user";
+        userMessage.textContent = text;
+        messages.appendChild(userMessage);
+
+        input.value = "";
+
+        try {
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message: text })
+            });
+
+            const data = await response.json();
+
+            const assistantMessage = document.createElement("div");
+            assistantMessage.className = "message assistant";
+            assistantMessage.textContent = data.reply || data.error || "Vastauksen hakeminen epäonnistui.";
+            messages.appendChild(assistantMessage);
+
+        } catch (error) {
+            const errorMessage = document.createElement("div");
+            errorMessage.className = "message assistant";
+            errorMessage.textContent = "Yhteys palvelimeen epäonnistui.";
+            messages.appendChild(errorMessage);
+        }
+
+        messages.scrollTop = messages.scrollHeight;
+    });
+ </script>
+</body>
+</html>
