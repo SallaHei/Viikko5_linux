@@ -1,5 +1,5 @@
 from app import app
-
+app.config["SECRET_KEY"] = "test-secret-key-for-tests-only"
 
 def test_home_page():
     client = app.test_client()
