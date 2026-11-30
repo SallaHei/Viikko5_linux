@@ -22,6 +22,10 @@ rsync -a --delete \
     "$REPO/" "$APP/"
 
 chown -R viikko5:viikko5 "$APP"
+echo "Päivitetään palvelinasetukset..."
+install -D -o root -g root -m 644 "$APP/viikko5.service" /etc/systemd/system/viikko5.service
+install -D -o root -g root -m 644 "$APP/nginx-viikko5.conf" /etc/nginx/snippets/viikko5.conf
+systemctl daemon-reload
 
 echo "Asennetaan riippuvuudet..."
 sudo -u viikko5 "$APP/venv/bin/pip" install -r "$APP/requirements.txt"
