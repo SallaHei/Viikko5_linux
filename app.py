@@ -45,30 +45,41 @@ def get_ai_reply(user_message, session_id):
     finally:
         connection.close()
 
-    conversation = ""
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "Olet ystävällinen ja asiantunteva suomenkielinen "
+                "tekoälyavustaja. Vastaa aina suoraan käyttäjän "
+                "viimeisimpään kysymykseen. Älä toista aiempia vastauksia. "
+                "Älä keksi tietoja. Vastaa selkeästi ja luontevasti."
+            ),
+        }
+    ]
 
     for item in reversed(previous_messages):
-        role = "Käyttäjä" if item["role"] == "user" else "Avustaja"
-        conversation += f"{role}: {item['message']}\n"
+        messages.append({
+            "role": item["role"],
+            "content": item["message"],
+        })
 
-    conversation += f"Käyttäjä: {user_message}\nAvustaja:"
+    messages.append({
+        "role": "user",
+        "content": user_message,
+    })
 
     response = requests.post(
-        OLLAMA_URL,
+        "http://127.0.0.1:11434/api/chat",
         json={
             "model": OLLAMA_MODEL,
-            "prompt": (
-                "Olet ystävällinen suomenkielinen tekoälyavustaja. "
-                "Jatka keskustelua aiempien viestien perusteella.\n\n"
-                + conversation
-            ),
+            "messages": messages,
             "stream": False,
         },
         timeout=120,
     )
 
     response.raise_for_status()
-    return response.json()["response"].strip()
+    return response.json()["message"]["content"].strip()
 
 @app.route("/")
 def home():
