@@ -97,22 +97,44 @@
         </form>
     </div>
 
+    
     <script>
-        <script>
+    const messages = document.getElementById("messages");
+
+    function addMessage(role, text) {
+        const message = document.createElement("div");
+        message.className = "message " + role;
+        message.textContent = text;
+        messages.appendChild(message);
+    }
+
+    async function loadHistory() {
+        try {
+            const response = await fetch("/history");
+            const data = await response.json();
+
+            messages.innerHTML = "";
+
+            data.messages.forEach(function(item) {
+                addMessage(item.role, item.message);
+            });
+
+            messages.scrollTop = messages.scrollHeight;
+
+        } catch (error) {
+            console.error("Keskusteluhistorian lataaminen epäonnistui:", error);
+        }
+    }
+
     document.getElementById("chat-form").addEventListener("submit", async function(event) {
         event.preventDefault();
 
         const input = document.getElementById("message");
-        const messages = document.getElementById("messages");
         const text = input.value.trim();
 
         if (!text) return;
 
-        const userMessage = document.createElement("div");
-        userMessage.className = "message user";
-        userMessage.textContent = text;
-        messages.appendChild(userMessage);
-
+        addMessage("user", text);
         input.value = "";
 
         try {
@@ -126,20 +148,19 @@
 
             const data = await response.json();
 
-            const assistantMessage = document.createElement("div");
-            assistantMessage.className = "message assistant";
-            assistantMessage.textContent = data.reply || data.error || "Vastauksen hakeminen epäonnistui.";
-            messages.appendChild(assistantMessage);
+            addMessage(
+                "assistant",
+                data.reply || data.error || "Vastauksen hakeminen epäonnistui."
+            );
 
         } catch (error) {
-            const errorMessage = document.createElement("div");
-            errorMessage.className = "message assistant";
-            errorMessage.textContent = "Yhteys palvelimeen epäonnistui.";
-            messages.appendChild(errorMessage);
+            addMessage("assistant", "Yhteys palvelimeen epäonnistui.");
         }
 
         messages.scrollTop = messages.scrollHeight;
     });
- </script>
+
+    loadHistory();
+</script>
 </body>
 </html>
