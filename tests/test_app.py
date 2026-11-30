@@ -54,3 +54,6 @@ def test_chat_endpoint(monkeypatch):
 
     assert response.status_code == 200
     assert response.json["reply"] == "Testivastaus: Hei"
+
+def test_deployment_blocked_by_failure():
+    assert False, "Tämä testi epäonnistuu tarkoituksella"
