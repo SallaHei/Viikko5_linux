@@ -9,7 +9,7 @@ User=viikko5
 Group=viikko5
 WorkingDirectory=/opt/viikko5
 EnvironmentFile=/etc/viikko5.env
-ExecStart=/opt/viikko5/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 app:app
+ExecStart=/opt/viikko5/venv/bin/gunicorn --timeout 300 --workers 2 --bind 127.0.0.1:8001 app:app
 Restart=always
 RestartSec=5
 
