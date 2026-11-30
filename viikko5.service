@@ -1,0 +1,17 @@
+[Unit]
+Description=Viikko 5 AI Chat
+After=network.target mariadb.service ollama.service
+Wants=ollama.service
+
+[Service]
+Type=simple
+User=viikko5
+Group=viikko5
+WorkingDirectory=/opt/viikko5
+EnvironmentFile=/etc/viikko5.env
+ExecStart=/opt/viikko5/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
