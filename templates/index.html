@@ -110,7 +110,7 @@
 
     async function loadHistory() {
         try {
-            const response = await fetch("/history");
+            const response = await fetch("history");
             const data = await response.json();
 
             messages.innerHTML = "";
@@ -138,7 +138,7 @@
         input.value = "";
 
         try {
-            const response = await fetch("/chat", {
+            const response = await fetch("chat", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

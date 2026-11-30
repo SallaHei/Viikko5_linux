@@ -79,7 +79,8 @@ def home():
 def health():
     return jsonify({
         "status": "ok",
-        "application": "Viikko 5 AI Chat"
+        "application": "Viikko 5 AI Chat",
+        "commit": os.getenv("GIT_COMMIT_SHA", "unknown")
     })
 
 
