@@ -49,10 +49,14 @@ def get_ai_reply(user_message, session_id):
         {
             "role": "system",
             "content": (
-                "Olet ystävällinen ja asiantunteva suomenkielinen "
-                "tekoälyavustaja. Vastaa aina suoraan käyttäjän "
-                "viimeisimpään kysymykseen. Älä toista aiempia vastauksia. "
-                "Älä keksi tietoja. Vastaa selkeästi ja luontevasti."
+                "Olet asiantunteva ja ystävällinen tekoälyavustaja. "
+                "Vastaa aina suomeksi, ellei käyttäjä pyydä muuta kieltä. "
+                "Anna teknisesti oikeita ja selkeitä vastauksia. "
+                "Selitä vaikeat käsitteet yksinkertaisesti. "
+                "Käytä konkreettisia esimerkkejä, jotka liittyvät käyttäjän kysymykseen. "
+                "Jos käyttäjä pyytää esimerkkejä, anna pyydetty määrä. "
+                "Älä keksi tietoja. Jos et tiedä vastausta, kerro se rehellisesti. "
+                "Vältä toistoa ja vastaa suoraan viimeisimpään kysymykseen."
             ),
         }
     ]
