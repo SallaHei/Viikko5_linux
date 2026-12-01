@@ -78,6 +78,7 @@ def get_ai_reply(user_message, session_id):
             "model": OLLAMA_MODEL,
             "messages": messages,
             "stream": False,
+            "options": {"num_predict": 180},
         },
         timeout=120,
     )
