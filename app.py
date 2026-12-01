@@ -37,7 +37,7 @@ def get_ai_reply(user_message, session_id):
                 FROM chat_history
                 WHERE session_id = %s
                 ORDER BY id DESC
-                LIMIT 10
+                LIMIT 4
                 """,
                 (session_id,),
             )
